@@ -1,0 +1,21 @@
+FROM node:22-alpine
+WORKDIR /app
+COPY * ./
+RUN npm ci --cache /tmp/empty-cache
+RUN npm run build
+
+# Add server hosting the static files
+COPY server.js ./
+RUN npm i express --cache /tmp/empty-cache
+
+# Since we don't know anything about the project structure,
+# just clean up and run from the same stage
+RUN npm prune --production
+
+# Use a non-root user for security
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+USER appuser
+ENV NODE_ENV=production
+
+# Adapt the command below if the entry point is different
+CMD ["node", "./server.js"]
