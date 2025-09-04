@@ -113,7 +113,7 @@ Add the necessary files to run the Node.js server as a custom handler in Azure F
 
     ```json
     "dependencies": {
-        "express": "^4.18.2"
+        "express": "^4"
     }
     ```
 

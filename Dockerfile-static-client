@@ -6,7 +6,7 @@ RUN npm run build
 
 # Add server hosting the static files
 COPY server.js ./
-RUN npm i express --cache /tmp/empty-cache
+RUN npm i express@4 --cache /tmp/empty-cache
 
 # Since we don't know anything about the project structure,
 # just clean up and run from the same stage
